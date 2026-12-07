@@ -78,3 +78,4 @@ python3 tools/optimize_images.py <manifest.json> <папка-оригіналі�
 - **SEO.** Унікальні title і description, canonical, Open Graph, JSON-LD (Organization, Residence, NewsArticle, BreadcrumbList), sitemap.xml, robots.txt.
 - **Доступність.** Семантична розмітка, skip-link, видимий фокус, клавіатурна навігація в меню, модалках і лайтбоксі, `prefers-reduced-motion`. Перевірка axe-core дала 0 порушень.
 - **Продуктивність.** WebP з `srcset`, ліниве завантаження, фасади замість важких iframe (Google Maps, YouTube), Leaflet підвантажується тільки при відкритті карти.
+
