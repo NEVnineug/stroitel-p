@@ -37,15 +37,15 @@ tools/
 
 ## Перегляд на GitHub Pages
 
-У репозиторії вже є все, що потрібно для GitHub Pages: кореневий `index.html` перенаправляє на `site/`, `.nojekyll` вимикає Jekyll, а кореневий `404.html` обробляє неіснуючі адреси. Ці файли створює `npm run build`.
+Сайт: **https://nevnineug.github.io/stroitel-p/**
 
-Налаштування (**Settings → Pages**):
-- **Source:** Deploy from a branch;
-- **Branch:** `claude/practical-gauss-nolrnc`, папка `/ (root)`.
+Публікацію виконує workflow `.github/workflows/pages.yml`. Після кожного push у `claude/practical-gauss-nolrnc` він збирає сайт (`npm ci`, `npm run build`), перевіряє посилання і публікує папку `site/`. Оновлення з'являється на сайті через 1–2 хвилини, а хід видно у вкладці **Actions**.
 
-Адреса сайту: **https://nevnineug.github.io/stroitel-p/**. Вона автоматично відкриває `.../stroitel-p/site/`. Після кожного push GitHub сам перевидає сайт, це займає 1–2 хвилини.
+Налаштування в **Settings → Pages**: **Source → GitHub Actions**.
 
-Сторінка 404 визначає базовий шлях під час завантаження. Тому одна й та сама збірка працює і на GitHub Pages (`/stroitel-p/site/`), і в корені власного домену. Щоб жорстко задати базу, зберіть з `SITE_BASE=/ npm run build`.
+Якщо джерелом буде «Deploy from a branch», сайт теж відкриється, але за адресою `.../stroitel-p/site/`: кореневий `index.html` перенаправляє туди, а `.nojekyll` вимикає Jekyll. У цьому режимі workflow лише просить GitHub перезібрати гілку.
+
+Сторінка 404 сама визначає базовий шлях під час завантаження. Під час збірки його можна задати жорстко: `SITE_BASE=/stroitel-p/ npm run build`. Так робить workflow.
 
 ## Розгортання на власному хостингу
 
