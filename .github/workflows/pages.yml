@@ -1,0 +1,69 @@
+name: Publish to GitHub Pages
+
+# Pushes made by apps don't start the branch-source Pages build, so this
+# workflow requests it. With the "GitHub Actions" Pages source it instead
+# builds and deploys site/ (URL: https://<user>.github.io/<repo>/).
+
+on:
+  push:
+    branches: [claude/practical-gauss-nolrnc]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - name: Detect Pages source
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo none)
+          echo "Pages build type: $mode"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild Pages from the branch
+        if: steps.mode.outputs.mode == 'legacy'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - uses: actions/checkout@v4
+        if: steps.mode.outputs.mode == 'workflow'
+      - uses: actions/setup-node@v4
+        if: steps.mode.outputs.mode == 'workflow'
+        with:
+          node-version: 20
+          cache: npm
+      - name: Build site
+        if: steps.mode.outputs.mode == 'workflow'
+        run: |
+          npm ci
+          SITE_BASE="/${{ github.event.repository.name }}/" node src/build.mjs
+          node tools/check-links.mjs
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.mode.outputs.mode == 'workflow'
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.mode == 'workflow'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
