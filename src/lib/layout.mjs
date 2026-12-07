@@ -144,7 +144,7 @@ export function page(opts) {
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index,follow">'}
 <link rel="canonical" href="${esc(canonical)}">
-<meta name="theme-color" content="#202833">
+<meta name="theme-color" content="#1C1B19">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:site_name" content="Строїтель-П">
