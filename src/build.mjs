@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { site, objects, layouts, docs, newsData, esc, objUrl, newsUrl, images } from './lib/core.mjs';
 import { page } from './lib/layout.mjs';
 import { home } from './pages/home.mjs';
@@ -12,7 +13,8 @@ import { newsList, newsItemsFor, articlePage, PER_PAGE } from './pages/news.mjs'
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'site');
-const V = Date.now().toString(36); // cache-busting token
+// cache-busting token: changes only when the CSS or JS changes
+const V = createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'src/assets/css/main.css'))).update(fs.readFileSync(path.join(ROOT, 'src/assets/js/main.js'))).digest('hex').slice(0, 8);
 const written = [];
 
 // Pick a usable meta description: the source's own text when it is complete and Ukrainian,
@@ -118,7 +120,7 @@ newsData.items.forEach((n, i) => {
   const p = newsUrl(n);
   const r = rootFor(p);
   const res = articlePage(r, n, i, newsData.items);
-  write(p, page({ r, path: p, title: n.meta_title && !/^Строїтель-П$/.test(n.meta_title) && !RU.test(n.meta_title) ? n.meta_title : `${n.title} | Строїтель-П`, description: metaDesc(n.meta_description, n.excerpt, n.title, `${newsData.categories[n.cat] || 'Новини'} — «Строїтель-П», забудовник у Дніпрі з 1995 року.`), active: 'news', body: res.body, image: n.cover, jsonld: [res.ld] }));
+  write(p, page({ r, path: p, title: n.meta_title && !/^Строїтель-П$/.test(n.meta_title) && !RU.test(n.meta_title) ? n.meta_title : `${n.title} | Строїтель-П`, description: metaDesc(n.meta_description, n.excerpt, n.title, `${newsData.categories[n.cat] || 'Новини'} — «Строїтель-П», забудовник у Дніпрі з 1995 року.`), active: 'news', body: res.body, image: n.cover, jsonld: [res.ld], v: V }));
 });
 
 // 404: served for any missing path, so its links cannot be relative to its own URL.
