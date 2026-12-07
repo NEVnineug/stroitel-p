@@ -1,0 +1,83 @@
+{
+ "planirovki-pyatyij-kontinent": {
+  "title": "Планування ЖК «П'ятий Континент»",
+  "object": "zhk-pyatyij-kontinent",
+  "sections": [
+   {
+    "slug": "chetvertaya-sekcziya",
+    "name": "Четверта секція",
+    "cover": "5c/3",
+    "plans": [
+     "5c/layouts/ua/s4_00",
+     "5c/layouts/ua/s4_01",
+     "5c/layouts/ua/s4_02",
+     "5c/layouts/ua/s4_03",
+     "5c/layouts/ua/s4_04",
+     "5c/layouts/ua/s4_05",
+     "5c/layouts/ua/s4_06",
+     "5c/layouts/ua/s4_07",
+     "5c/layouts/ua/s4_08",
+     "5c/layouts/ua/s4_09",
+     "5c/layouts/ua/s4_10",
+     "5c/layouts/ua/s4_11",
+     "5c/layouts/ua/s4_12",
+     "5c/layouts/ua/s4_13",
+     "5c/layouts/ua/s4_14"
+    ]
+   },
+   {
+    "slug": "pyataya-sekcziya",
+    "name": "П'ята секція",
+    "cover": "5c/2",
+    "plans": [
+     "5c/layouts/ua/s5_00",
+     "5c/layouts/ua/s5_01",
+     "5c/layouts/ua/s5_02",
+     "5c/layouts/ua/s5_03",
+     "5c/layouts/ua/s5_04",
+     "5c/layouts/ua/s5_05",
+     "5c/layouts/ua/s5_06",
+     "5c/layouts/ua/s5_07",
+     "5c/layouts/ua/s5_08",
+     "5c/layouts/ua/s5_09",
+     "5c/layouts/ua/s5_10",
+     "5c/layouts/ua/s5_11",
+     "5c/layouts/ua/s5_12"
+    ]
+   },
+   {
+    "slug": "parking",
+    "name": "Паркінг та комерція",
+    "cover": "5c/5",
+    "plans": [
+     "5c/layouts/ua/park_01",
+     "5c/layouts/ua/park_02"
+    ]
+   }
+  ]
+ },
+ "planirovki-zhk-grani": {
+  "title": "Планування ЖК «Грані»",
+  "object": "zhk-granі",
+  "sections": [
+   {
+    "slug": "",
+    "name": "Усі поверхи",
+    "cover": null,
+    "plans": [
+     "grani/layouts-ua/1_00",
+     "grani/layouts-ua/1_1-6_14-17",
+     "grani/layouts-ua/1_7",
+     "grani/layouts-ua/1_8-12",
+     "grani/layouts-ua/1_13",
+     "grani/layouts-ua/2_1-6_14-18",
+     "grani/layouts-ua/2_7_19",
+     "grani/layouts-ua/2_8-12_20",
+     "grani/layouts-ua/2_13",
+     "grani/layouts-ua/2_21",
+     "grani/layouts-ua/2_22"
+    ]
+   }
+  ]
+ }
+}

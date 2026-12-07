@@ -1,0 +1,47 @@
+[
+ {
+  "slug": "zagalnі-dokumenti-zabudovnika-stroїtel-p",
+  "title": "Загальні документи забудовника «Строїтель-П»",
+  "object": null,
+  "files": [
+   "doc/stroitel/001",
+   "doc/stroitel/002"
+  ]
+ },
+ {
+  "slug": "dokumentaczіya-po-zhk-pyatij-kontinent",
+  "title": "Документація по ЖК «П'ятий Континент»",
+  "object": "zhk-pyatyij-kontinent",
+  "files": [
+   "doc/5c/001",
+   "doc/5c/002",
+   "doc/5c/003",
+   "doc/5c/004",
+   "doc/5c/005",
+   "doc/5c/006",
+   "doc/5c/007",
+   "doc/5c/008"
+  ]
+ },
+ {
+  "slug": "dokumentaczіya-po-zhk-granі",
+  "title": "Документація по ЖК «Грані»",
+  "object": "zhk-granі",
+  "files": [
+   "doc/grani/001",
+   "doc/grani/002"
+  ]
+ },
+ {
+  "slug": "dokumentaczіya-po-zhk-budinok-na-titova",
+  "title": "Документація по ЖК «Будинок на Титова»",
+  "object": "zhk-dom-na-titova",
+  "files": [
+   "doc/titova/001",
+   "doc/titova/002",
+   "doc/titova/003",
+   "doc/titova/004",
+   "doc/titova/005"
+  ]
+ }
+]

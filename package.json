@@ -1,0 +1,16 @@
+{
+  "name": "stroitel-p-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Новий сайт забудовника «Строїтель-П» — статичний генератор",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/check-links.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "leaflet": "^1.9.4"
+  }
+}
