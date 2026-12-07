@@ -121,8 +121,24 @@ newsData.items.forEach((n, i) => {
   write(p, page({ r, path: p, title: n.meta_title && !/^Строїтель-П$/.test(n.meta_title) && !RU.test(n.meta_title) ? n.meta_title : `${n.title} | Строїтель-П`, description: metaDesc(n.meta_description, n.excerpt, n.title, `${newsData.categories[n.cat] || 'Новини'} — «Строїтель-П», забудовник у Дніпрі з 1995 року.`), active: 'news', body: res.body, image: n.cover, jsonld: [res.ld] }));
 });
 
-// 404 (root-relative: served for any path)
-write('404.html', page({ r: '/', path: '404', title: 'Сторінку не знайдено — Строїтель-П', description: 'Сторінку не знайдено. Перейдіть на головну або до каталогу житлових комплексів «Строїтель-П».', body: notFoundPage('/'), noindex: true, v: V }));
+// 404: served for any missing path, so its links cannot be relative to its own URL.
+// A <base> is computed at runtime: the folder up to ".../site/" when the site is published
+// as a subfolder (GitHub Pages from the branch root), otherwise the domain root.
+// Set SITE_BASE (e.g. "/") to emit a fixed base instead.
+// The base must be known before any relative URL is requested, so asset tags are written by
+// the script (the browser's preload scanner would otherwise fetch them against the wrong URL).
+const nfRaw = page({ r: './', path: '404', title: 'Сторінку не знайдено — Строїтель-П', description: 'Сторінку не знайдено. Перейдіть на головну або до каталогу житлових комплексів «Строїтель-П».', body: notFoundPage('./'), noindex: true, v: V });
+const headAssets = (nfRaw.match(/<link rel="(?:icon|apple-touch-icon|preload|stylesheet)"[^>]*>/g) || []);
+const mainJs = nfRaw.match(/<script src="([^"]*main\.js[^"]*)" defer><\/script>/);
+let nfHtml = nfRaw;
+for (const t of [...headAssets, mainJs[0]]) nfHtml = nfHtml.replace(t, '');
+const baseExpr = process.env.SITE_BASE
+  ? JSON.stringify(process.env.SITE_BASE)
+  : `(function(){var p=location.pathname,m=p.match(/^(.*?\\/site\\/)/);return m?m[1]:(/\\.github\\.io$/.test(location.hostname)?'/'+(p.split('/')[1]||'')+'/site/':'/')})()`;
+const notFound = nfHtml
+  .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<script>document.write('<base href="'+${baseExpr}+'">'+${JSON.stringify(headAssets.join(''))})</script>`)
+  .replace('</body>', `<script>(function(){var s=document.createElement('script');s.src=${JSON.stringify(mainJs[1])};document.body.appendChild(s)})()</script>\n</body>`);
+write('404.html', notFound);
 
 // ------------------------------------------------------------------ assets
 function copyDir(src, dst) {
@@ -160,6 +176,18 @@ const urls = written.filter((p) => !p.startsWith('search')).map((p) => `<url><lo
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /search/\nSitemap: ${site.url}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+// GitHub Pages publishes this repository's branch root: point it at site/ and skip Jekyll.
+fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
+fs.writeFileSync(path.join(ROOT, '404.html'), notFound);
+fs.writeFileSync(path.join(ROOT, 'index.html'), `<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Строїтель-П</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=site/">
+<script>location.replace('site/' + location.search + location.hash);</script>
+</head><body><p><a href="site/">Відкрити сайт «Строїтель-П»</a></p></body></html>
+`);
+
 // Apache (the original hosting): 404 page, long cache for fingerprinted/static assets, compression
 fs.writeFileSync(path.join(OUT, '.htaccess'), `ErrorDocument 404 /404.html
 AddType image/webp .webp
