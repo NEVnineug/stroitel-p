@@ -65,12 +65,180 @@
   </div>
 </header>
 <main id="main">
-<section class="nf">
-  <div class="container nf__inner">
-    <p class="nf__code" aria-hidden="true">404</p>
-    <h1 class="nf__title">Сторінку не знайдено</h1>
-    <p class="nf__lead">Можливо, її було переміщено або адресу введено з помилкою. Спробуйте почати з головної або оберіть житловий комплекс.</p>
-    <div class="nf__actions"><a class="btn btn--primary " href="./"><span>На головну</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></a><a class="btn btn--dark " href="./objects/"><span>Житлові комплекси</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></a></div>
+<style>
+.sp404{position:relative;overflow:hidden;background:var(--paper);padding:clamp(3rem,2rem + 4vw,6rem) 0 clamp(4rem,3rem + 5vw,7.5rem)}
+.sp404::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 75% 45%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 75% 45%,#000 30%,transparent 75%);pointer-events:none}
+.sp404__grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(2rem,1rem + 4vw,5rem);align-items:center}
+.sp404__tag{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:1.1rem;font-size:.75rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sp404__tag b{display:inline-grid;place-items:center;min-width:3.2em;height:1.9em;padding:0 .55em;border-radius:var(--radius);background:var(--ink);color:var(--amber);letter-spacing:.08em}
+.sp404 h1{font-size:clamp(2rem,1.45rem + 2.3vw,3.5rem);letter-spacing:-.035em;line-height:1.05}
+.sp404 h1 em{font-style:normal;color:var(--ink);background:linear-gradient(var(--amber),var(--amber)) 0 88%/100% .28em no-repeat}
+.sp404__lead{margin-top:1.1rem;max-width:36em;color:var(--muted);font-size:clamp(1rem,.95rem + .25vw,1.125rem)}
+.sp404__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.sp404__search{position:relative;display:flex;align-items:center;max-width:480px;margin-top:1.5rem;background:var(--white);border:1.5px solid var(--line-2);border-radius:var(--radius);transition:border-color .2s,box-shadow .2s}
+.sp404__search:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,182,0,.35)}
+.sp404__search .i{position:absolute;left:1rem;width:1.15rem;height:1.15rem;color:var(--muted);pointer-events:none}
+.sp404__search input{flex:1;min-width:0;height:50px;padding:0 .75rem 0 2.85rem;border:0;background:none;font:inherit;font-size:.9375rem;color:var(--ink);outline:none}
+.sp404__search input::placeholder{color:var(--muted)}
+.sp404__search button{flex:none;height:40px;margin:4px;padding:0 1rem;border-radius:3px;background:var(--ink);color:var(--white);font-weight:650;font-size:.875rem;transition:background-color .2s}
+.sp404__search button:hover{background:var(--ink-2)}
+.sp404__label{margin:2rem 0 .75rem;font-size:.75rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sp404__links{display:flex;flex-wrap:wrap;gap:.5rem}
+.sp404__links a{display:inline-flex;align-items:center;min-height:38px;padding:.35rem .9rem;border:1px solid var(--line-2);border-radius:99px;background:rgba(255,255,255,.6);font-size:.8125rem;font-weight:600;color:var(--ink-2);transition:background-color .2s,border-color .2s,color .2s}
+.sp404__links a:hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.sp404__phone{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;margin-top:1.5rem;font-size:.9375rem;color:var(--muted)}
+.sp404__phone .i{color:var(--amber-text)}
+.sp404__phone a{font-weight:700;color:var(--ink);white-space:nowrap;background:linear-gradient(var(--amber),var(--amber)) 0 100%/100% 2px no-repeat;padding-bottom:1px}
+.sp404__phone a:hover{background-size:100% 100%}
+
+.sp404__art{position:relative;width:100%;max-width:620px;justify-self:center;padding-bottom:5rem}
+.sp404__art svg{width:100%;height:auto;overflow:visible}
+.sp404__load{transform-origin:300px 105px;animation:sp404Sway 5.5s ease-in-out infinite}
+.sp404__trolley{animation:sp404Trolley 5.5s ease-in-out infinite}
+.sp404__beacon{animation:sp404Blink 1.4s steps(2,jump-none) infinite}
+.sp404__lit{animation:sp404Lit 7s ease-in-out infinite}
+.sp404__lit--b{animation-delay:-3.5s}
+.sp404__cloud{animation:sp404Drift 26s linear infinite}
+.sp404__cloud--b{animation-duration:34s;animation-delay:-14s}
+.sp404__card{position:absolute;left:0;bottom:0;width:min(290px,64%);background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-2);border-top:4px solid var(--amber);padding:.9rem 1rem 1rem;font-size:.8125rem;line-height:1.45}
+.sp404__card h2{display:flex;align-items:center;gap:.5rem;margin:0 0 .6rem;font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sp404__card h2 .i{width:1rem;height:1rem;color:var(--amber-text)}
+.sp404__card dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .75rem}
+.sp404__card dt{color:var(--muted)}
+.sp404__card dd{font-weight:650;color:var(--ink)}
+.sp404__card dd.is-ok{color:var(--ok)}
+
+@keyframes sp404Sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes sp404Trolley{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes sp404Blink{0%{opacity:1}100%{opacity:.15}}
+@keyframes sp404Lit{0%,40%,100%{opacity:1}50%,85%{opacity:.25}}
+@keyframes sp404Drift{from{transform:translateX(-80px)}to{transform:translateX(700px)}}
+@media (max-width:960px){
+  .sp404__grid{grid-template-columns:1fr}
+  .sp404__art{max-width:560px}
+}
+@media (max-width:520px){
+  .sp404__actions .btn{flex:1 1 100%}
+  .sp404__card{position:relative;width:100%;margin-top:-1.5rem}
+  .sp404__art{padding-bottom:0}
+  .sp404__search button{padding:0 .8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .sp404__load,.sp404__trolley,.sp404__beacon,.sp404__lit,.sp404__cloud{animation:none}
+}
+</style>
+<section class="sp404" aria-labelledby="sp404-title">
+  <div class="container sp404__grid">
+    <div class="sp404__text">
+      <p class="sp404__tag"><b>404</b>Помилка адреси</p>
+      <h1 class="sp404__title" id="sp404-title">Цю сторінку <em>ще не звели</em></h1>
+      <p class="sp404__lead">За цією адресою поки лише будмайданчик: сторінку перенесли, перейменували або вона так і лишилася в проекті. Фундамент сайту на місці — оберіть потрібний розділ або скористайтеся пошуком.</p>
+      <div class="sp404__actions"><a class="btn btn--primary " href="./"><span>На головну</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></a><a class="btn btn--dark " href="./objects/"><span>Житлові комплекси</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></svg></a></div>
+      <form class="sp404__search" role="search" action="./search/" method="get">
+        <label class="visually-hidden" for="sp404-q">Пошук по сайту</label>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></svg>
+        <input id="sp404-q" name="q" type="search" placeholder="Наприклад: Панорама, планування" autocomplete="off">
+        <button type="submit">Знайти</button>
+      </form>
+      <p class="sp404__label">Популярні розділи</p>
+      <nav class="sp404__links" aria-label="Популярні розділи"><a href="./objects/">Житлові комплекси</a><a href="./layouts/">Планування</a><a href="./news/hid-budivnytstva/">Хід будівництва</a><a href="./company/">Про компанію</a><a href="./company/documentation/">Документація</a><a href="./investors/">Інвесторам</a><a href="./news/">Новини</a><a href="./contacts/">Контакти</a></nav>
+      <p class="sp404__phone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></g></svg>Відділ продажу: <a href="tel:+380662211122">+38 (066) 22-111-22</a></p>
+    </div>
+    <div class="sp404__art" aria-hidden="true">
+      <svg viewBox="0 0 640 520" focusable="false">
+        <defs>
+          <pattern id="sp404Win" width="22" height="20" patternUnits="userSpaceOnUse">
+            <rect width="22" height="20" fill="#2E2C29"/>
+            <rect x="5" y="5" width="12" height="9" rx="1" fill="#4A4743"/>
+          </pattern>
+          <pattern id="sp404WinLit" width="66" height="40" patternUnits="userSpaceOnUse">
+            <rect x="5" y="5" width="12" height="9" rx="1" fill="#FFC52E"/>
+            <rect x="49" y="25" width="12" height="9" rx="1" fill="#FFC52E"/>
+          </pattern>
+          <pattern id="sp404WinLit2" width="88" height="60" patternUnits="userSpaceOnUse">
+            <rect x="27" y="5" width="12" height="9" rx="1" fill="#FFE3A3"/>
+            <rect x="71" y="45" width="12" height="9" rx="1" fill="#FFC52E"/>
+          </pattern>
+          <pattern id="sp404Tape" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="24" height="24" fill="#FFB600"/><rect width="12" height="24" fill="#1C1B19"/>
+          </pattern>
+          <pattern id="sp404Truss" width="22" height="22" patternUnits="userSpaceOnUse">
+            <path d="M0 0L22 22M22 0L0 22" stroke="#3A3835" stroke-width="1.6"/>
+          </pattern>
+          <linearGradient id="sp404Zero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC52E"/><stop offset="1" stop-color="#F0A500"/></linearGradient>
+        </defs>
+
+        <!-- clouds -->
+        <g fill="#fff" opacity=".9">
+          <path class="sp404__cloud" d="M30 150a18 18 0 0 1 30-14 24 24 0 0 1 44 6 15 15 0 0 1 4 29H36a14 14 0 0 1-6-21z"/>
+          <path class="sp404__cloud sp404__cloud--b" d="M10 60a13 13 0 0 1 22-10 18 18 0 0 1 33 5 11 11 0 0 1 3 21H15a10 10 0 0 1-5-16z" opacity=".8"/>
+        </g>
+
+        <!-- crane mast -->
+        <rect x="566" y="96" width="24" height="380" fill="url(#sp404Truss)"/>
+        <path d="M566 96V476M590 96V476" stroke="#1C1B19" stroke-width="3"/>
+        <!-- apex & ties -->
+        <path d="M566 96L578 34L590 96" fill="none" stroke="#1C1B19" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M578 36L150 86M578 36L636 86" stroke="#1C1B19" stroke-width="1.6"/>
+        <circle class="sp404__beacon" cx="578" cy="30" r="4.5" fill="#E5483B"/>
+        <!-- jib -->
+        <rect x="140" y="86" width="460" height="14" fill="url(#sp404Truss)"/>
+        <path d="M140 86H600M140 100H600" stroke="#1C1B19" stroke-width="2.6"/>
+        <path d="M140 86V100" stroke="#1C1B19" stroke-width="2.6"/>
+        <!-- counter-jib + weight -->
+        <path d="M590 86H640M590 100H640" stroke="#1C1B19" stroke-width="2.6"/>
+        <rect x="608" y="100" width="30" height="30" fill="#5C5852"/>
+        <rect x="608" y="100" width="30" height="7" fill="#FFB600"/>
+        <!-- cab -->
+        <rect x="548" y="100" width="26" height="24" rx="2" fill="#FFB600"/>
+        <rect x="552" y="104" width="14" height="11" rx="1" fill="#CFE6F2"/>
+
+        <!-- trolley + load (sways) -->
+        <g class="sp404__trolley">
+          <rect x="286" y="100" width="28" height="9" rx="2" fill="#1C1B19"/>
+          <g class="sp404__load">
+            <path d="M300 109V144" stroke="#1C1B19" stroke-width="2"/>
+            <path d="M292 144h16l-3 10h-10z" fill="#1C1B19"/>
+            <path d="M300 154c0 8 7 8 7 1" fill="none" stroke="#1C1B19" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M300 160L258 206M300 160L342 206" stroke="#1C1B19" stroke-width="1.6"/>
+            <!-- the missing 0, still on the hook -->
+            <text x="300" y="326" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="196" letter-spacing="-4" fill="url(#sp404Zero)" stroke="#E88B00" stroke-width="2">0</text>
+            <text x="300" y="326" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="196" letter-spacing="-4" fill="url(#sp404Win)" opacity=".18">0</text>
+          </g>
+        </g>
+
+        <!-- ground -->
+        <rect x="0" y="476" width="640" height="44" fill="#ECE9E2"/>
+        <path d="M0 476H640" stroke="#1C1B19" stroke-width="2.5"/>
+        <g stroke="#D6D2CB" stroke-width="2"><path d="M20 496h60M120 502h90M260 492h40M350 506h70M470 496h50M560 504h60"/></g>
+
+        <!-- spot for the 0 -->
+        <text x="300" y="476" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="196" letter-spacing="-4" fill="none" stroke="#B3AEA6" stroke-width="2" stroke-dasharray="7 7">0</text>
+
+        <!-- the two 4s, built and lived in -->
+        <g font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="196" text-anchor="middle">
+          <text x="128" y="476" fill="url(#sp404Win)">4</text>
+          <text class="sp404__lit" x="128" y="476" fill="url(#sp404WinLit)">4</text>
+          <text x="472" y="476" fill="url(#sp404Win)">4</text>
+          <text class="sp404__lit sp404__lit--b" x="472" y="476" fill="url(#sp404WinLit2)">4</text>
+        </g>
+
+        <!-- barrier -->
+        <rect x="222" y="454" width="156" height="10" rx="2" fill="url(#sp404Tape)"/>
+        <path d="M232 464V476M368 464V476" stroke="#1C1B19" stroke-width="3"/>
+        <!-- cones -->
+        <g><path d="M200 476l9-26h6l9 26z" fill="#E88B00"/><path d="M204 464h16" stroke="#fff" stroke-width="4"/></g>
+        <g><path d="M396 476l9-26h6l9 26z" fill="#E88B00"/><path d="M400 464h16" stroke="#fff" stroke-width="4"/></g>
+      </svg>
+      <div class="sp404__card">
+        <h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></g></svg>Паспорт об'єкта</h2>
+        <dl>
+          <dt>Об'єкт:</dt><dd>сторінка «404»</dd>
+          <dt>Стадія:</dt><dd>котлован</dd>
+          <dt>Рішення:</dt><dd class="is-ok">перейти на головну</dd>
+        </dl>
+      </div>
+    </div>
   </div>
 </section>
 </main>
