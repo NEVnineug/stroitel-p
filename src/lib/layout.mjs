@@ -30,7 +30,7 @@ function header(r, active) {
   }).join('');
   return `<a class="skip" href="#main">Перейти до змісту</a>
 <header class="hdr" data-hdr>
-  <div class="container hdr__inner">
+  <div class="hdr__inner">
     <a class="logo" href="${r}" aria-label="Строїтель-П — на головну">${logoSvg}</a>
     <nav class="nav" id="nav" aria-label="Головне меню">
       <ul class="nav__list">${items}</ul>
@@ -58,7 +58,6 @@ function footer(r) {
   const col = (title, links) => `<div class="ftr__col"><p class="ftr__title">${title}</p><ul>${links.map(([l, h]) => `<li><a href="${r}${h}">${l}</a></li>`).join('')}</ul></div>`;
   const sale = objects.filter((o) => o.sale === 'sale').map((o) => [esc(o.name), objUrl(o)]);
   return `<footer class="ftr">
-  <div class="strata strata--top" aria-hidden="true"></div>
   <div class="container">
     <div class="ftr__cta">
       <div>
@@ -90,6 +89,7 @@ function footer(r) {
       <a href="${r}policy/">Політика конфіденційності</a>
     </div>
   </div>
+  <p class="ftr__mark" aria-hidden="true">Строїтель-П</p>
 </footer>`;
 }
 

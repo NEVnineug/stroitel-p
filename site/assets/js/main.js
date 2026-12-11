@@ -221,6 +221,54 @@
     activate(0);
   }
 
+  /* ---------------------------------------------------------------- home: hero slideshow */
+  const heroEl = $('[data-hero]');
+  if (heroEl) {
+    const slides = $$('[data-hero-slide]', heroEl), picks = $$('[data-hero-pick]', heroEl);
+    const T = 6500;
+    let cur = 0, timer = null, visible = true, hovering = false;
+    const go = (i) => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, j) => s.classList.toggle('is-active', j === cur));
+      picks.forEach((p) => p.classList.remove('is-active'));
+      void heroEl.offsetWidth; // restart the progress bar animation
+      picks[cur].classList.add('is-active');
+      const ol = picks[cur].closest('ol');
+      if (ol.scrollWidth > ol.clientWidth + 4) ol.scrollTo({ left: picks[cur].parentElement.offsetLeft - 8, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    const stop = () => { clearInterval(timer); timer = null; heroEl.dataset.paused = ''; };
+    const play = () => {
+      if (reduced || hovering || !visible || document.hidden) return stop();
+      clearInterval(timer); delete heroEl.dataset.paused;
+      go(cur);
+      timer = setInterval(() => go(cur + 1), T);
+    };
+    heroEl.style.setProperty('--hero-t', `${T}ms`);
+    picks.forEach((p, i) => {
+      const enter = () => { hovering = true; stop(); go(i); };
+      p.addEventListener('mouseenter', enter);
+      p.addEventListener('focus', enter);
+    });
+    const picker = $('.hero__picker', heroEl);
+    const leave = () => { hovering = false; play(); };
+    picker.addEventListener('mouseleave', leave);
+    picker.addEventListener('focusout', (e) => { if (!picker.contains(e.relatedTarget)) leave(); });
+    document.addEventListener('visibilitychange', play);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; play(); }, { threshold: .25 }).observe(heroEl);
+    if (reduced) heroEl.dataset.paused = ''; else play();
+  }
+
+  /* ---------------------------------------------------------------- spotlight hover on cards */
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest && e.target.closest('[data-spot]');
+      if (!el) return;
+      const b = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - b.left}px`);
+      el.style.setProperty('--my', `${e.clientY - b.top}px`);
+    }, { passive: true });
+  }
+
   /* ---------------------------------------------------------------- timeline scroller */
   const tl = $('[data-tl]');
   if (tl) {
@@ -337,14 +385,20 @@
   });
 
   /* ---------------------------------------------------------------- reveal on scroll */
+  // common blocks below the first screen fade/slide in; above-the-fold content is never hidden
+  const AUTO = '.shead, .ocard, .ncard, .seccard, .why__item, .why__fact, .invest__grid li, .story__block, .about__media, .sale__row, .sale__visual, .tl__item, .linkcard, .ledger__item, .values__media, .values__list li, .checklist li, .benefits li, .award, .ccard, .pf__row, .specs li, .status__row, .plans .lb, .docgrid .lb, .quote, .mapbox, .formcard, .contact__form, .oside__card, .ogal';
+  if (!reduced) $$(AUTO).forEach((el) => { if (el.getBoundingClientRect().top > window.innerHeight) el.setAttribute('data-reveal', ''); });
+  $$('.why__item, .why__fact, .invest__grid li, .linkcard, .story__block, .checklist li, .ledger__item, .benefits li, .ccard, .seccard').forEach((el) => el.setAttribute('data-spot', ''));
   const reveal = $$('[data-reveal]');
   if (reveal.length && 'IntersectionObserver' in window && !reduced) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting || en.boundingClientRect.top < 0) {
           const sib = Array.from(en.target.parentElement.children).filter((x) => x.hasAttribute('data-reveal'));
-          en.target.style.transitionDelay = `${Math.min(sib.indexOf(en.target), 6) * 70}ms`;
+          en.target.style.transitionDelay = `${Math.min(sib.indexOf(en.target), 6) * 80}ms`;
           en.target.classList.add('is-in');
+          // hand the element back to its own transitions once it has arrived
+          setTimeout(() => { en.target.removeAttribute('data-reveal'); en.target.classList.remove('is-in'); en.target.style.transitionDelay = ''; }, 1400);
           io.unobserve(en.target);
         }
       });

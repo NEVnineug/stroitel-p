@@ -18,22 +18,29 @@ export function home(r) {
   const sale = objects.filter((o) => o.sale === 'sale');
   const stats = site.stats.map((s) => `<li class="ledger__item"><b class="ledger__value">${s.value}</b><span class="ledger__label">${s.label}</span></li>`).join('');
 
-  const hero = `<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__bg" aria-hidden="true"></div>
-  <div class="container hero__grid">
-    <div class="hero__text">
-      ${eyebrow('Забудовник у Дніпрі · з 1995 року', 'eyebrow--light')}
-      <h1 class="hero__title" id="hero-title">Квартири в новобудовах від <em>надійного забудовника</em></h1>
-      <p class="hero__lead">«Строїтель-П» побудував і здав в експлуатацію понад 300 об'єктів житлової та комерційної нерухомості. Купуйте напряму у забудовника — без посередників.</p>
-      <div class="hero__actions">
-        ${btn('Обрати житловий комплекс', '#sale', { variant: 'primary', iconName: 'arrow' })}
-        ${consultBtn('Безкоштовна консультація', 'ghost-light', '', '')}
-      </div>
+  const hero = `<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="hero__frame">
+    <div class="hero__slides" aria-hidden="true">
+      ${sale.map((o, i) => `<div class="hero__slide${i === 0 ? ' is-active' : ''}" data-hero-slide>${img(r, o.hero, { alt: '', eager: i === 0, sizes: '100vw', attrs: i ? 'fetchpriority="low"' : '' })}</div>`).join('')}
     </div>
-    <figure class="hero__media">
-      ${img(r, 'panorama/panorama-01', { alt: 'ЖК Панорама — п’ять будинків бізнес-класу над Дніпром', eager: true, sizes: '(min-width: 1024px) 55vw, 100vw' })}
-      <figcaption class="hero__caption"><a href="${r}${objUrl(objBySlug['zhk-panorama'])}"><span>ЖК Панорама</span><small>вул. Сімферопольська, 2К</small>${icon('arrowUR')}</a></figcaption>
-    </figure>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__text">
+        ${eyebrow('Забудовник у Дніпрі · з 1995 року', 'eyebrow--light')}
+        <h1 class="hero__title" id="hero-title">Квартири в новобудовах від <em>надійного забудовника</em></h1>
+        <p class="hero__lead">«Строїтель-П» побудував і здав в експлуатацію понад 300 об'єктів житлової та комерційної нерухомості. Купуйте напряму у забудовника — без посередників.</p>
+        <div class="hero__actions">
+          ${btn('Обрати житловий комплекс', '#sale', { variant: 'primary', iconName: 'arrow' })}
+          ${consultBtn('Безкоштовна консультація', 'ghost-light', '', '')}
+        </div>
+      </div>
+      <nav class="hero__picker" aria-label="Житлові комплекси у продажу">
+        <p class="hero__picker-title"><span>Зараз у продажу</span><a href="${r}objects/#sale">Усі ${icon('arrowUR')}</a></p>
+        <ol class="hero__picks">
+          ${sale.map((o, i) => `<li><a class="hero__pick${i === 0 ? ' is-active' : ''}" href="${r}${objUrl(o)}" data-hero-pick="${i}"><span class="hero__pick-name">${esc(o.name)}</span><span class="hero__pick-addr">${esc(o.address)}</span>${icon('arrowUR')}<span class="hero__pick-bar" aria-hidden="true"><i></i></span></a></li>`).join('')}
+        </ol>
+      </nav>
+    </div>
   </div>
   <div class="container">
     <ul class="ledger" aria-label="Компанія в цифрах">${stats}</ul>

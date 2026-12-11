@@ -14,7 +14,7 @@ export function objectsList(r) {
   });
   const body = `<section class="section section--tight">
   <div class="container">
-    <div class="toolbar" role="toolbar" aria-label="Фільтр об’єктів">
+    <div class="toolbar" id="sale" role="toolbar" aria-label="Фільтр об’єктів">
       <div class="seg" role="tablist" aria-label="Статус">
         <button class="seg__btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">Усі <span>${objects.length}</span></button>
         <button class="seg__btn" type="button" role="tab" aria-selected="false" data-filter="sale">У продажу <span>${nSale}</span></button>
@@ -80,8 +80,8 @@ export function objectPage(r, o) {
     <dl class="ofacts">${o.facts.map(([v, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </div>
 </header>
-<nav class="subnav" aria-label="Розділи сторінки" data-subnav>
-  <div class="container subnav__inner">
+<nav class="subnav container" aria-label="Розділи сторінки" data-subnav>
+  <div class="subnav__inner">
     <ul>${subnav.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul>
     ${consultBtn('Консультація', 'primary', `Консультация: ${o.name}`, 'btn--sm subnav__cta')}
   </div>
